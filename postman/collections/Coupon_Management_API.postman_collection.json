@@ -1,0 +1,225 @@
+{
+  "info": {
+    "_postman_id": "7d2e7f4a-1e34-4b9c-9e7c-4b7c2f2f6a21",
+    "name": "Coupon Management API",
+    "description": "Imported from the user's Postman Native Git request YAML files.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Coupon",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/coupons"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"SAVE25\",\n  \"discountType\": \"percentage\",\n  \"discountValue\": 25,\n  \"minOrderAmount\": 500,\n  \"maxDiscount\": 200,\n  \"expiryDate\": \"2027-12-31T23:59:59.000Z\",\n  \"usageLimit\": 100,\n  \"status\": \"active\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create coupon - 2",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/coupons"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"SAVE30\",\n  \"discountType\": \"percentage\",\n  \"discountValue\": 30,\n  \"minOrderAmount\": 500,\n  \"maxDiscount\": 300,\n  \"expiryDate\": \"2027-12-31T23:59:59.000Z\",\n  \"usageLimit\": 150,\n  \"status\": \"active\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Minimum Order",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/coupons/check-minimum"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"SAVE25\",\n  \"orderAmount\": 500\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Calculate Discount",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/coupons/calculate-discount"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"SAVE25\",\n  \"orderAmount\": 1000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Validate Coupon",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/coupons/validate"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"SAVE25\",\n  \"orderAmount\": 1000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Apply Coupon",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/coupons/apply"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"SAVE25\",\n  \"orderAmount\": 1000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Coupons",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/coupons"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Coupon By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/coupons/6b226dce0528122210089829"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search Coupon By Code – SAVE25",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/coupons/search/SAVE25"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search Coupon By Code – SAVE30",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/coupons/search/SAVE30"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Coupon",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/coupons/6b226dc70528122210089826"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"SAVE25\",\n  \"discountType\": \"percentage\",\n  \"discountValue\": 20,\n  \"minOrderAmount\": 600,\n  \"maxDiscount\": 250,\n  \"expiryDate\": \"2027-12-31T23:59:59.000Z\",\n  \"usageLimit\": 120,\n  \"status\": \"active\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Partially Update Coupon",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/coupons/6b226dc70528122210089826"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"discountValue\": 15,\n  \"maxDiscount\": 150\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Coupon By ID",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/coupons/6b226dce0528122210089829"
+        }
+      },
+      "response": []
+    }
+  ]
+}
