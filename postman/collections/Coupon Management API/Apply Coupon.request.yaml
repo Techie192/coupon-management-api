@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:5001/api/coupons/apply
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "code": "SAVE25",
+      "orderAmount": 1000
+    }
+order: 6000

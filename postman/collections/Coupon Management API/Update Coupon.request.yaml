@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: http://localhost:5001/api/coupons/6b226dc70528122210089826
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+      "code": "SAVE25",
+      "discountType": "percentage",
+      "discountValue": 20,
+      "minOrderAmount": 600,
+      "maxDiscount": 250,
+      "expiryDate": "2027-12-31T23:59:59.000Z",
+      "usageLimit": 120,
+      "status": "active"
+    }
+order: 11000

@@ -1,0 +1,11 @@
+$kind: http-request
+url: ""
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "code": "SAVE25",
+      "orderAmount": 500
+    }
+order: 3000

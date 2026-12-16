@@ -1,0 +1,11 @@
+$kind: http-request
+url: ""
+method: PATCH
+body:
+  type: json
+  content: |-
+    {
+      "discountValue": 15,
+      "maxDiscount": 150
+    }
+order: 12000

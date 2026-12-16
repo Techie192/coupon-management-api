@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: http://localhost:5001/api/coupons/6b226dce0528122210089829
+method: DELETE
+order: 13000

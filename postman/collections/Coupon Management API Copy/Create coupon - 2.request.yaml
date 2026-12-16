@@ -1,0 +1,17 @@
+$kind: http-request
+url: ""
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "code": "SAVE30",
+      "discountType": "percentage",
+      "discountValue": 30,
+      "minOrderAmount": 500,
+      "maxDiscount": 300,
+      "expiryDate": "2027-12-31T23:59:59.000Z",
+      "usageLimit": 150,
+      "status": "active"
+    }
+order: 2000

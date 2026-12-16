@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:5001/api/coupons/6b226dc70528122210089826
+method: PATCH
+body:
+  type: json
+  content: |-
+    {
+      "discountValue": 15,
+      "maxDiscount": 150
+    }
+order: 12000

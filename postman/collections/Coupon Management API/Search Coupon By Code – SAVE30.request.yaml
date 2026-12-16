@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: http://localhost:5001/api/coupons/search/SAVE30
+method: GET
+order: 10000

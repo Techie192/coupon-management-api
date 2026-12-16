@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: b7a406ed-e859-43eb-8ce4-1e0164bd352b
+
+cloudResources:
+  collections:
+    ../postman/collections/Coupon Management API Copy: 68a864c6-f1fe-432c-a9f7-64d4e03f823f
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/
