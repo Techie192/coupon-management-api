@@ -9,6 +9,16 @@
   <img src="https://img.shields.io/badge/Express.js-000000?logo=express&logoColor=white" alt="Express">
   <img src="https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white" alt="MongoDB">
   <img src="https://img.shields.io/badge/Tested%20with-Postman-FF6C37?logo=postman&logoColor=white" alt="Postman">
+  <a href="https://linkedin.com/in/isha-patel-ba4365314"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2" alt="LinkedIn"></a>
+</p>
+
+<p align="center">
+  <b>Jump to:</b>
+  <a href="#quickstart">Quick start</a> ·
+  <a href="#endpoints">Endpoints</a> ·
+  <a href="#math">Discount math</a> ·
+  <a href="#postman">Postman</a> ·
+  <a href="#author">Author</a>
 </p>
 
 ---
@@ -53,6 +63,8 @@ Before a coupon is accepted, it has to get past all five:
 
 ---
 
+<a id="quickstart"></a>
+
 ## ⚡ Try it in 60 seconds
 
 **1. Clone and install**
@@ -94,6 +106,9 @@ curl -X POST http://localhost:5001/api/coupons/calculate-discount -H "Content-Ty
 
 ## 🧾 What a coupon looks like
 
+<details>
+<summary><b>Click to see the coupon fields</b></summary>
+
 | Field | Type | What it does |
 |-------|------|--------------|
 | `code` | String | The code customers type, e.g. `SAVE25` |
@@ -105,7 +120,11 @@ curl -X POST http://localhost:5001/api/coupons/calculate-discount -H "Content-Ty
 | `usageLimit` | Number | How many times it can be used in total |
 | `status` | String | `active` or `inactive` |
 
+</details>
+
 ---
+
+<a id="math"></a>
 
 ## 🧮 Math time
 
@@ -129,6 +148,8 @@ Say `SAVE25` is 25% off with a 200 cap:
 From 800 upwards the cap does the work, and the discount stops growing.
 
 ---
+
+<a id="endpoints"></a>
 
 ## 🗺️ Endpoint map
 
@@ -265,12 +286,14 @@ curl -X POST http://localhost:5001/api/coupons/apply -H "Content-Type: applicati
 
 ---
 
+<a id="postman"></a>
+
 ## 📮 Test it with Postman
 
-The repo includes `Coupon_Management_API.postman_collection.json`.
+The collection lives in `postman/collections/Coupon Management API/`. Each request has its own `.request.yaml` file (Postman's Git format), and the full collection is also saved as a single JSON file.
 
 1. Open Postman and click **Import**.
-2. Choose the collection file from the repo.
+2. Choose `Coupon_Management_API.postman_collection.json` from that folder.
 3. Start the server, then run **Create Coupon** first. The other requests use `SAVE25`.
 4. The requests with an ID in the URL contain sample IDs. Replace them with an `_id` from your own database.
 
@@ -278,21 +301,47 @@ The repo includes `Coupon_Management_API.postman_collection.json`.
 
 ## 🗂️ Project layout
 
+<details>
+<summary><b>Click to see the folder structure</b></summary>
+
 ```text
 coupon-management-api/
-├── config/          # database connection
-├── controllers/     # request logic for each endpoint
-├── middleware/      # code that runs between request and controller
-├── models/          # the Coupon schema
-├── routes/          # URL → controller mapping
-├── postman/         # Postman files
-├── server.js        # app entry point
+├── config/
+│   └── db.js                  # MongoDB connection
+├── controllers/
+│   └── couponController.js    # logic for every coupon endpoint
+├── middleware/
+│   └── errorMiddleware.js     # error handling
+├── models/
+│   └── Coupon.js              # Coupon schema
+├── routes/
+│   └── couponRoutes.js        # URL → controller mapping
+├── postman/
+│   └── collections/
+│       └── Coupon Management API/
+│           ├── .resources/
+│           ├── *.request.yaml                              # one file per request
+│           └── Coupon_Management_API.postman_collection.json
+├── .postman/
+│   └── resources.yaml
+├── server.js                  # app entry point
 ├── package.json
 └── README.md
 ```
 
+</details>
+
 ---
+
+<a id="author"></a>
 
 ## 👩‍💻 Author
 
-**Isha Patel** · [GitHub](https://github.com/Techie192) · [LinkedIn](https://linkedin.com/in/isha-patel-ba4365314)
+**Isha Patel**: final-year B.Tech CSE student (Big Data Analytics), focused on backend development with Node.js, Express and MongoDB.
+
+<p>
+  <a href="https://linkedin.com/in/isha-patel-ba4365314"><img src="https://img.shields.io/badge/LinkedIn-Connect%20with%20me-0A66C2" alt="LinkedIn"></a>
+  <a href="https://github.com/Techie192"><img src="https://img.shields.io/badge/GitHub-Techie192-181717?logo=github&logoColor=white" alt="GitHub"></a>
+</p>
+
+Found a bug or have an idea? Open an [issue](https://github.com/Techie192/coupon-management-api/issues) or say hello on LinkedIn. If this project helped you, a ⭐ on the repo is appreciated.
